@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <h1>Project Using BOM</h1>
+    <script>
+        let option = prompt("Select operation:\n 1. Basic Arithmetic (+, -, *, /)\n2. Currency Conversion (Dollar to Rupee or Rupee to Dollar)\n3. Weight Conversion (Kg to Gram)\n4. Temperature Conversion (Celsius to Fahrenheit)\nEnter choice (1/2/3/4):")
+        
+        switch(option){
+        case "1": 
+            let num = parseFloat(prompt("Enter first number"))
+            let num2 = parseFloat(prompt("Enter second number")) 
+            let operation = prompt("Select operation +,-,/,*")
+
+            let result
+            if(operation === '+') result = num + num2
+            else if(operation === '-') result = num - num2
+            else if(operation === '*') result = num * num2
+            else if(operation === '/') result = num / num2
+            else result = 'Invalid Operation'
+
+            alert(`Result :- ${result}`)
+            break
+
+            case '2':
+                let currency = prompt('Enter 1: to convert dollar to rupees 2: to convert rupees to dollar')
+                let amount = prompt('Enter amount')
+
+                let exchangeRate = 84
+
+                if(currency === '1'){
+                    let result = amount * exchangeRate
+                    alert(`Result :- ${result}`)
+                }
+                else if(currency === '2'){
+                    let result = amount / exchangeRate
+                    alert(`Result :- ${result}`)
+                }
+
+                break
+
+                case '3':
+                    let kg = parseFloat(prompt('Enter weight in Kg'))
+                    let res = kg*1000
+                    alert(`Result = ${res}grams`)
+                    break
+
+                case '4':
+                    let celcius = parseFloat(prompt('Enter temperature in celcius'))
+                    let fahrenheit = (celcius * 9/5) + 32
+                    alert(`Result = ${fahrenheit}`)
+                    break
+
+                   default: alert('Invalid input') 
+                   
+
+            }
+            
+    </script>
+
+</body>
+</html>
